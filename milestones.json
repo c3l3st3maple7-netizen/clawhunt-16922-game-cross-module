@@ -1,0 +1,106 @@
+{
+  "task_id": "16922",
+  "title": "游戏队伍与副本全链路跨模块演进：组队邀请时限、就绪检查、副本结算、英雄倍率升级与掉落分配",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与表结构骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、SQLite ≥ 3.35、任务包文件齐全；task.yaml / instruction.md / validate_structure.py 通过；init_db 幂等建 players / parties / party_members / invitations / runs / run_members / loot / loot_claims / inventory 共 9 表 + 7 索引，列序、默认值与 CHECK 约束与 DDL 一致",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "玩家与队伍登记",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "常量/异常/签名逐字一致；register_player 的 ValueError / DuplicatePlayer 与初始 1/0/0/0；create_party 判定顺序 UnknownPlayer→InvalidDungeon→InvalidPartySize→DuplicateParty、队长自动 LEADER/FORMING；bool/NaN/Inf/空白/非 str 校验；9 表 CHECK 裸 SQL 违反全部 IntegrityError",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'register or create_party or init_db or schema or constants or scalar' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "邀请时限与入队",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "invite_member 判定顺序与 expires_at=now+60；accept_invite 等号可接受、now>expires_at 置 EXPIRED 抛 InviteExpired 后再 InvalidInvite；PartyFull 不写脏数据；EXPIRED 后可重新邀请重置窗口；条件更新竞态守卫（rowcount 0 → InvalidInvite 回滚）",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'invite' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "就绪与开本校验",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "set_ready 返回 {'ready','total'} 且幂等；start_run 判定顺序 UnknownParty→InvalidDifficulty→PartyStateError→NotEnoughMembers→NotAllReady→DuplicateRun；run IN_PROGRESS + run_members 快照 + 队伍 IN_RUN；条件更新竞态守卫与 SAVEPOINT 回滚",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'ready or start_run' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "副本结算、掉落与离队",
+      "depends_on": [
+        "M4"
+      ],
+      "checkpoint": "complete_run 的 HEROIC 20000bp / NORMAL 10000bp、duration<=par 含等号 20% 加成与 +50 舍入、xp_each、gold_each 整除、while 逐级升级、队长 rep+2 / 队员 +1、ready 清零；add_loot / claim_loot 唯一认领与库存累加；kick_member / leave_party 队长移交与 DISBANDED；player_summary / party_summary 口径；触发器 ABORT 全量回滚",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'complete_run or loot or kick or leave_party or summary or end_to_end' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解 49 条全通过、≥30 个语义变异体全部被杀（kill_rate 1.0）、ruff/mypy 0、模型试做 completed/passed、反作弊审计 ≥7 项 pass、里程碑遥测 6/6 exit 0",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。run_milestones.py 以确定性 shell/pytest 回放，token 与 turn 为 0，wait_ms 为 0，duration_ms 为实测耗时。"
+  }
+}

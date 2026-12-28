@@ -1,0 +1,1345 @@
+{
+  "task_id": "16922",
+  "generated_at": "2026-12-28T10:51:45Z",
+  "python": "3.12.16",
+  "mutants": 116,
+  "killed": 116,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "accept_window_30",
+      "module": "app/game_party_workflow.py",
+      "description": "ACCEPT_WINDOW_SEC is 30 instead of 60",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite",
+        "tests/test_outputs.py::test_invite_member_guards_and_precedence",
+        "tests/test_outputs.py::test_multi_connection_isolation",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "difficulties_drop_heroic",
+      "module": "app/game_party_workflow.py",
+      "description": "DIFFICULTIES omits HEROIC",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_add_loot_guards_and_validation",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_end_to_end_full_workflow"
+      ]
+    },
+    {
+      "label": "goblin_base_gold_200",
+      "module": "app/game_party_workflow.py",
+      "description": "goblin_cave base_gold is 200 instead of 203 (erases the +50 rounding case)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "ice_base_gold_350",
+      "module": "app/game_party_workflow.py",
+      "description": "ice_keep base_gold is 350 instead of 353",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "dragon_base_gold_600",
+      "module": "app/game_party_workflow.py",
+      "description": "dragon_lair base_gold is 600 instead of 603",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "goblin_base_xp_63",
+      "module": "app/game_party_workflow.py",
+      "description": "goblin_cave base_xp is 63 instead of 60",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "ice_base_xp_101",
+      "module": "app/game_party_workflow.py",
+      "description": "ice_keep base_xp is 101 instead of 100",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "dragon_base_xp_181",
+      "module": "app/game_party_workflow.py",
+      "description": "dragon_lair base_xp is 181 instead of 180",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "goblin_par_601",
+      "module": "app/game_party_workflow.py",
+      "description": "goblin_cave par_sec is 601 instead of 600",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "ice_par_899",
+      "module": "app/game_party_workflow.py",
+      "description": "ice_keep par_sec is 899 instead of 900",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "dragon_par_1199",
+      "module": "app/game_party_workflow.py",
+      "description": "dragon_lair par_1200 becomes 1199 (par boundary no longer inclusive)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "goblin_min_players_1",
+      "module": "app/game_party_workflow.py",
+      "description": "goblin_cave min_players is 1 instead of 2",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "goblin_max_players_5",
+      "module": "app/game_party_workflow.py",
+      "description": "goblin_cave max_players is 5 instead of 4",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "ice_min_players_2",
+      "module": "app/game_party_workflow.py",
+      "description": "ice_keep min_players is 2 instead of 3",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "ice_max_players_4",
+      "module": "app/game_party_workflow.py",
+      "description": "ice_keep max_players is 4 instead of 5",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "dragon_min_players_3",
+      "module": "app/game_party_workflow.py",
+      "description": "dragon_lair min_players is 3 instead of 4",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "dragon_max_players_4",
+      "module": "app/game_party_workflow.py",
+      "description": "dragon_lair max_players is 4 instead of 5",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_public_constants_exceptions_and_signatures"
+      ]
+    },
+    {
+      "label": "schema_level_default_2",
+      "module": "app/game_party_workflow.py",
+      "description": "players.level default is 2 instead of 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_init_db_idempotent_and_schema"
+      ]
+    },
+    {
+      "label": "schema_level_check_relaxed",
+      "module": "app/game_party_workflow.py",
+      "description": "players.level CHECK allows 0",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_schema_check_constraints_raw_sql"
+      ]
+    },
+    {
+      "label": "schema_reputation_check_relaxed",
+      "module": "app/game_party_workflow.py",
+      "description": "players.reputation CHECK allows negatives",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_schema_check_constraints_raw_sql"
+      ]
+    },
+    {
+      "label": "schema_ready_check_relaxed",
+      "module": "app/game_party_workflow.py",
+      "description": "party_members.ready CHECK allows 2",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_schema_check_constraints_raw_sql"
+      ]
+    },
+    {
+      "label": "schema_loot_qty_check_relaxed",
+      "module": "app/game_party_workflow.py",
+      "description": "loot.qty CHECK allows 0",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_schema_check_constraints_raw_sql"
+      ]
+    },
+    {
+      "label": "schema_idx_runs_party_short",
+      "module": "app/game_party_workflow.py",
+      "description": "idx_runs_party indexes only party_id (drops status column)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_init_db_idempotent_and_schema"
+      ]
+    },
+    {
+      "label": "schema_idx_inventory_wrong_column",
+      "module": "app/game_party_workflow.py",
+      "description": "idx_inventory_player indexes qty instead of player_id",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_init_db_idempotent_and_schema"
+      ]
+    },
+    {
+      "label": "whitespace_id_allowed",
+      "module": "app/game_party_workflow.py",
+      "description": "_require_id accepts whitespace-only strings (uses 'not value' instead of 'not value.strip()')",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_register_player_validation_and_defaults",
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "nonstr_id_attribute_error",
+      "module": "app/game_party_workflow.py",
+      "description": "_require_id drops the isinstance(str) guard (non-str ids leak AttributeError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_register_player_validation_and_defaults",
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "bool_now_accepted",
+      "module": "app/game_party_workflow.py",
+      "description": "_require_now accepts bool True/False as a timestamp",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_register_player_validation_and_defaults",
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "nan_now_accepted",
+      "module": "app/game_party_workflow.py",
+      "description": "_require_now skips the math.isfinite check (NaN/Inf accepted)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_register_player_validation_and_defaults",
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "qty_bool_accepted",
+      "module": "app/game_party_workflow.py",
+      "description": "_require_qty accepts bool True as qty 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "qty_float_accepted",
+      "module": "app/game_party_workflow.py",
+      "description": "_require_qty accepts float quantities such as 1.5",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "size_limit_float_allowed",
+      "module": "app/game_party_workflow.py",
+      "description": "create_party accepts float size_limit inside the numeric range",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace"
+      ]
+    },
+    {
+      "label": "size_limit_min_off_by_one",
+      "module": "app/game_party_workflow.py",
+      "description": "create_party rejects only one below min_players (min-1 accepted)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence"
+      ]
+    },
+    {
+      "label": "size_limit_max_off_by_one",
+      "module": "app/game_party_workflow.py",
+      "description": "create_party accepts max_players + 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence"
+      ]
+    },
+    {
+      "label": "dungeon_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "create_party drops the InvalidDungeon vocabulary check (unknown dungeon leaks KeyError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence"
+      ]
+    },
+    {
+      "label": "difficulty_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run drops the InvalidDifficulty vocabulary check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_scalar_hygiene_bool_nan_inf_whitespace",
+        "tests/test_outputs.py::test_start_run_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "duplicate_player_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "register_player skips the pre-check (duplicate leaks IntegrityError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_register_player_validation_and_defaults"
+      ]
+    },
+    {
+      "label": "register_initial_level_2",
+      "module": "app/game_party_workflow.py",
+      "description": "register_player inserts level 2 instead of level 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_end_to_end_full_workflow"
+      ]
+    },
+    {
+      "label": "register_name_trimmed",
+      "module": "app/game_party_workflow.py",
+      "description": "register_player trims the stored name (spec says store verbatim)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_register_player_validation_and_defaults"
+      ]
+    },
+    {
+      "label": "duplicate_party_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "create_party skips the pre-check (duplicate leaks IntegrityError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_multi_connection_isolation"
+      ]
+    },
+    {
+      "label": "leader_role_member",
+      "module": "app/game_party_workflow.py",
+      "description": "create_party inserts the leader with role MEMBER",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_party_validation_and_precedence",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_multiple_parties_are_isolated",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "invite_state_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "invite_member accepts invitations into a non-FORMING party",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_full_and_already_member_precedence",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "already_member_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "invite_member skips the AlreadyMember check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_full_and_already_member_precedence",
+        "tests/test_outputs.py::test_invite_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "invite_party_full_off_by_one",
+      "module": "app/game_party_workflow.py",
+      "description": "invite_member only rejects when members exceed size_limit (allows one extra invite)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_state_full_and_expired_precedence",
+        "tests/test_outputs.py::test_invite_full_and_already_member_precedence",
+        "tests/test_outputs.py::test_invite_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "duplicate_invite_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "invite_member silently replaces a PENDING invitation instead of DuplicateInvite",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "expires_at_plus_one",
+      "module": "app/game_party_workflow.py",
+      "description": "invite_member sets expires_at = now + ACCEPT_WINDOW_SEC + 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_state_full_and_expired_precedence",
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite",
+        "tests/test_outputs.py::test_invite_member_guards_and_precedence",
+        "tests/test_outputs.py::test_multi_connection_isolation"
+      ]
+    },
+    {
+      "label": "reinvite_status_accepted",
+      "module": "app/game_party_workflow.py",
+      "description": "invite_member resets a re-invitation to status ACCEPTED instead of PENDING",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite",
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "invite_not_found_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite skips InviteNotFound (missing row leaks TypeError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite"
+      ]
+    },
+    {
+      "label": "accept_status_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite skips the InvalidInvite status check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite"
+      ]
+    },
+    {
+      "label": "expiry_boundary_strict",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite treats now == expires_at as expired (drops the inclusive boundary)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite"
+      ]
+    },
+    {
+      "label": "expired_marks_accepted",
+      "module": "app/game_party_workflow.py",
+      "description": "expired accept marks the invitation ACCEPTED instead of EXPIRED",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite"
+      ]
+    },
+    {
+      "label": "accept_party_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite skips the PartyStateError check (accepts into an IN_RUN party)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_state_full_and_expired_precedence",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "accept_party_full_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite skips the PartyFull check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_state_full_and_expired_precedence"
+      ]
+    },
+    {
+      "label": "accept_rowcount_guard_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite drops the conditional-update rowcount guard",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_conditional_update_race_guard"
+      ]
+    },
+    {
+      "label": "accept_returns_count_minus_one",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite returns member count - 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_conditional_update_race_guard",
+        "tests/test_outputs.py::test_accept_invite_state_full_and_expired_precedence",
+        "tests/test_outputs.py::test_create_party_accept_invite_and_start_run_roll_back_on_midway_error",
+        "tests/test_outputs.py::test_invite_expiry_boundary_and_reinvite",
+        "tests/test_outputs.py::test_invite_full_and_already_member_precedence",
+        "tests/test_outputs.py::test_invite_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "accept_joined_at_zero",
+      "module": "app/game_party_workflow.py",
+      "description": "accept_invite stores joined_at = 0.0 instead of the acceptance time",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_multiple_parties_are_isolated",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "set_ready_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "set_ready skips the PartyStateError check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_set_ready_rules_and_counts"
+      ]
+    },
+    {
+      "label": "set_ready_member_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "set_ready skips the UnknownMember check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_set_ready_rules_and_counts"
+      ]
+    },
+    {
+      "label": "set_ready_writes_zero",
+      "module": "app/game_party_workflow.py",
+      "description": "set_ready writes ready = 0 instead of 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_state_full_and_expired_precedence",
+        "tests/test_outputs.py::test_add_loot_guards_and_validation",
+        "tests/test_outputs.py::test_claim_loot_run_state_error_precedence",
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards"
+      ]
+    },
+    {
+      "label": "set_ready_count_wrong",
+      "module": "app/game_party_workflow.py",
+      "description": "set_ready reports ready = total members",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_multiple_parties_are_isolated",
+        "tests/test_outputs.py::test_set_ready_rules_and_counts"
+      ]
+    },
+    {
+      "label": "start_run_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run skips the PartyStateError check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_start_run_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "start_run_min_members_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run skips the NotEnoughMembers check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_start_run_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "start_run_ready_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run skips the NotAllReady check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_start_run_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "start_run_duplicate_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run skips the DuplicateRun pre-check (leaks IntegrityError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_start_run_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "start_run_status_completed",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run inserts the run as COMPLETED instead of IN_PROGRESS",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_add_loot_guards_and_validation",
+        "tests/test_outputs.py::test_claim_loot_run_state_error_precedence",
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run"
+      ]
+    },
+    {
+      "label": "start_run_member_count_off_by_one",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run records member_count = len(rows) - 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_start_run_state_snapshot"
+      ]
+    },
+    {
+      "label": "start_run_snapshot_only_first",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run snapshots only the first member into run_members",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error"
+      ]
+    },
+    {
+      "label": "start_run_rowcount_guard_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "start_run drops the conditional-update rowcount guard",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_start_run_conditional_update_race_guard"
+      ]
+    },
+    {
+      "label": "complete_run_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run skips the RunStateError check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_guards"
+      ]
+    },
+    {
+      "label": "complete_run_started_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run accepts now < started_at",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_guards"
+      ]
+    },
+    {
+      "label": "complete_run_duration_round",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run rounds duration instead of truncating with int()",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation"
+      ]
+    },
+    {
+      "label": "complete_run_heroic_mult_15000",
+      "module": "app/game_party_workflow.py",
+      "description": "HEROIC multiplier is 15000bp instead of 20000bp",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "complete_run_normal_mult_heroic",
+      "module": "app/game_party_workflow.py",
+      "description": "NORMAL also uses the 20000bp multiplier",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries"
+      ]
+    },
+    {
+      "label": "complete_run_gold_scale_wrong",
+      "module": "app/game_party_workflow.py",
+      "description": "total_gold divides by 1000 instead of 10000",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error"
+      ]
+    },
+    {
+      "label": "complete_run_par_boundary_strict",
+      "module": "app/game_party_workflow.py",
+      "description": "speed bonus requires duration < par_sec instead of <=",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries"
+      ]
+    },
+    {
+      "label": "complete_run_bonus_rounding_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "speed bonus drops the +50 half-up rounding term",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries"
+      ]
+    },
+    {
+      "label": "complete_run_bonus_removed",
+      "module": "app/game_party_workflow.py",
+      "description": "speed bonus uses 100% instead of 120%",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error"
+      ]
+    },
+    {
+      "label": "complete_run_xp_member_term_half",
+      "module": "app/game_party_workflow.py",
+      "description": "xp_each adds 5 * count instead of 10 * count",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "complete_run_gold_each_ceil",
+      "module": "app/game_party_workflow.py",
+      "description": "gold_each uses ceiling division instead of floor division",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "complete_run_level_up_if_once",
+      "module": "app/game_party_workflow.py",
+      "description": "level-up loop runs at most once per run (if instead of while)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "complete_run_level_up_strict",
+      "module": "app/game_party_workflow.py",
+      "description": "level-up threshold is strict (xp > level * 100 instead of >=)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries"
+      ]
+    },
+    {
+      "label": "complete_run_level_cost_50",
+      "module": "app/game_party_workflow.py",
+      "description": "level-up costs level * 50 instead of level * 100",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_end_to_end_full_workflow"
+      ]
+    },
+    {
+      "label": "complete_run_xp_not_accumulated",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run replaces player xp with xp_each instead of adding",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run"
+      ]
+    },
+    {
+      "label": "complete_run_rep_leader_flat",
+      "module": "app/game_party_workflow.py",
+      "description": "leader reputation gain is 1 instead of 2",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_end_to_end_full_workflow"
+      ]
+    },
+    {
+      "label": "complete_run_rep_all_two",
+      "module": "app/game_party_workflow.py",
+      "description": "every member gains 2 reputation",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "complete_run_gold_each_plus_one",
+      "module": "app/game_party_workflow.py",
+      "description": "every member is credited gold_each + 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_level_up_boundaries",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "complete_run_levels_gained_capped",
+      "module": "app/game_party_workflow.py",
+      "description": "levels_gained caps multi-level jumps at 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_end_to_end_full_workflow"
+      ]
+    },
+    {
+      "label": "complete_run_ended_at_started",
+      "module": "app/game_party_workflow.py",
+      "description": "runs.ended_at stores started_at instead of now",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run"
+      ]
+    },
+    {
+      "label": "complete_run_rowcount_guard_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run drops the conditional-update rowcount guard",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard"
+      ]
+    },
+    {
+      "label": "complete_run_party_disbanded",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run sets the party to DISBANDED instead of FORMING",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_gold_formula_rounding_and_duration_truncation",
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "complete_run_ready_not_reset",
+      "module": "app/game_party_workflow.py",
+      "description": "complete_run sets ready = 1 instead of clearing the ready flags",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run",
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "add_loot_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "add_loot allows loot on an IN_PROGRESS run",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_add_loot_guards_and_validation"
+      ]
+    },
+    {
+      "label": "add_loot_duplicate_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "add_loot skips the DuplicateLoot pre-check (leaks IntegrityError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_add_loot_guards_and_validation"
+      ]
+    },
+    {
+      "label": "claim_run_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "claim_loot skips the RunStateError check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_claim_loot_run_state_error_precedence"
+      ]
+    },
+    {
+      "label": "claim_member_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "claim_loot skips the UnknownMember check against run_members",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_loot_claim_after_leave_and_newcomer_denied",
+        "tests/test_outputs.py::test_loot_claims_inventory_and_isolation"
+      ]
+    },
+    {
+      "label": "claim_duplicate_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "claim_loot skips the DuplicateClaim pre-check (leaks IntegrityError)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_loot_claims_inventory_and_isolation"
+      ]
+    },
+    {
+      "label": "claim_inventory_overwrite",
+      "module": "app/game_party_workflow.py",
+      "description": "claim_loot overwrites inventory qty instead of accumulating",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_loot_claims_inventory_and_isolation"
+      ]
+    },
+    {
+      "label": "claim_claimed_at_zero",
+      "module": "app/game_party_workflow.py",
+      "description": "claim_loot stores claimed_at = 0.0 instead of now",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_loot_claims_inventory_and_isolation"
+      ]
+    },
+    {
+      "label": "claim_returns_qty_plus_one",
+      "module": "app/game_party_workflow.py",
+      "description": "claim_loot returns qty + 1 in its result dict",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_loot_claim_after_leave_and_newcomer_denied",
+        "tests/test_outputs.py::test_loot_claims_inventory_and_isolation"
+      ]
+    },
+    {
+      "label": "kick_not_leader_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "kick_member skips the NotLeader check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "kick_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "kick_member skips the PartyStateError check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "kick_leader_allowed",
+      "module": "app/game_party_workflow.py",
+      "description": "kick_member allows the leader to kick themselves",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence"
+      ]
+    },
+    {
+      "label": "kick_rowcount_guard_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "kick_member drops the DELETE rowcount guard (kicking a non-member succeeds)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_kick_member_conditional_delete_race_guard"
+      ]
+    },
+    {
+      "label": "kick_returns_count_plus_one",
+      "module": "app/game_party_workflow.py",
+      "description": "kick_member returns remaining member count + 1",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_kick_member_conditional_delete_race_guard",
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "leave_state_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "leave_party skips the PartyStateError check (leaving during IN_RUN succeeds)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "leave_member_check_dropped",
+      "module": "app/game_party_workflow.py",
+      "description": "leave_party skips the UnknownMember check",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "leave_disband_status_forming",
+      "module": "app/game_party_workflow.py",
+      "description": "leave_party marks an empty party FORMING instead of DISBANDED",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband"
+      ]
+    },
+    {
+      "label": "leave_leader_picks_latest_member",
+      "module": "app/game_party_workflow.py",
+      "description": "leadership transfer picks the latest-joined remaining member instead of the earliest",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_leave_party_tie_break_by_player_id"
+      ]
+    },
+    {
+      "label": "leave_new_leader_role_member",
+      "module": "app/game_party_workflow.py",
+      "description": "leadership transfer leaves the new leader's role as MEMBER",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_leave_party_tie_break_by_player_id"
+      ]
+    },
+    {
+      "label": "leave_leader_id_not_updated",
+      "module": "app/game_party_workflow.py",
+      "description": "leadership transfer does not update parties.leader_id",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error"
+      ]
+    },
+    {
+      "label": "leave_returns_empty_always",
+      "module": "app/game_party_workflow.py",
+      "description": "leave_party always returns the empty string",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_leave_party_tie_break_by_player_id",
+        "tests/test_outputs.py::test_loot_claim_after_leave_and_newcomer_denied"
+      ]
+    },
+    {
+      "label": "summary_runs_completed_includes_in_progress",
+      "module": "app/game_party_workflow.py",
+      "description": "player_summary counts IN_PROGRESS runs as completed",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_player_summary_and_party_summary_details"
+      ]
+    },
+    {
+      "label": "summary_items_uses_max",
+      "module": "app/game_party_workflow.py",
+      "description": "player_summary.items uses MAX(qty) instead of SUM(qty)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_loot_claims_inventory_and_isolation"
+      ]
+    },
+    {
+      "label": "party_summary_ready_int",
+      "module": "app/game_party_workflow.py",
+      "description": "party_summary reports ready as int instead of bool",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_multiple_parties_are_isolated"
+      ]
+    },
+    {
+      "label": "party_members_order_desc",
+      "module": "app/game_party_workflow.py",
+      "description": "party members are ordered by joined_at DESC instead of ascending",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_end_to_end_full_workflow",
+        "tests/test_outputs.py::test_kick_member_conditional_delete_race_guard",
+        "tests/test_outputs.py::test_kick_member_guards_and_precedence",
+        "tests/test_outputs.py::test_leave_party_leadership_transfer_and_disband",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_multi_connection_isolation"
+      ]
+    },
+    {
+      "label": "run_participants_order_desc",
+      "module": "app/game_party_workflow.py",
+      "description": "run_members are processed in descending player_id order",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_run_guards",
+        "tests/test_outputs.py::test_complete_run_heroic_dragon_lair_boundary_and_second_run"
+      ]
+    },
+    {
+      "label": "rollback_becomes_release",
+      "module": "app/game_party_workflow.py",
+      "description": "_atomic releases the savepoint on error instead of rolling back (partial writes persist)",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_accept_invite_conditional_update_race_guard",
+        "tests/test_outputs.py::test_complete_run_conditional_race_guard",
+        "tests/test_outputs.py::test_complete_run_rolls_back_on_midway_error",
+        "tests/test_outputs.py::test_create_party_accept_invite_and_start_run_roll_back_on_midway_error",
+        "tests/test_outputs.py::test_kick_member_conditional_delete_race_guard",
+        "tests/test_outputs.py::test_leave_party_rolls_back_on_midway_error"
+      ]
+    }
+  ]
+}
